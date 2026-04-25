@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POLAND 2026</title>
+    <style>
+        :root {
+            --poland-red: #b22234;
+            --accent-gold: #c5a059;
+            --text-dark: #4a4133;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            background: #f4efea url('bg.jpg') center center / cover no-repeat fixed;
+            font-family: "Times New Roman", serif;
+            color: var(--text-dark);
+            overflow: hidden; /* 防止主層級捲動 */
+        }
+
+        /* 內容捲軸區 */
+        .content-scroll {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow-y: auto;
+            padding-bottom: 180px; /* 留空間給底部整排按鈕 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 頂部教堂區：去背、滿版、置中 */
+        .hero-area {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px 0 0 0;
+            flex-shrink: 0;
+        }
+        .hero-area img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        /* 內文卡片：毛玻璃質感 */
+        section { display: none; margin-top: -20px; }
+        section.active { display: block; animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--poland-red); text-align: center; border-bottom: 1px solid var(--accent-gold); padding-bottom: 8px; }
+        .section-title { font-weight: bold; color: var(--poland-red); margin: 15px 0 8px; border-left: 4px solid var(--poland-red); padding-left: 10px; }
+        .time-badge { background: var(--accent-gold); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 8px; }
+        .alert-transfer { background: rgba(178, 34, 52, 0.1); border-left: 4px solid var(--poland-red); padding: 12px; margin: 10px 0; color: var(--poland-red); font-weight: bold; font-size: 0.9rem; }
+        .map-link { display: inline-block; background: var(--text-dark); color: #fff; padding: 6px 16px; border-radius: 20px; text-decoration: none; font-size: 0.8rem; margin-top: 10px; }
+
+        /* 底部整排按鈕區 */
+        .bottom-nav-container {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 600px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 這裡直接放你一整排的去背 icons.png */
+        .nav-image-wrapper {
+            width: 100%;
+            position: relative;
+            line-height: 0;
+        }
+
+        .nav-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 透明點擊層：均分四個區域 */
+        .click-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+        }
+
+        .click-area {
+            flex: 1;
+            cursor: pointer;
+            /* background: rgba(255,0,0,0.2); /* 調試用：打開可以看到點擊範圍 */
+        }
+
+        .content-scroll::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <main class="content-scroll" id="main-content">
+        <div class="hero-area">
+            <img src="main-image.png" alt="Church">
+        </div>
+
+<div class="container">
+            <section id="transport" class="active">
+                <h2>Transport</h2>
+                <div class="card">
+                    <div class="section-title">國際航線 (去程) - 6/13</div>
+                    <div class="itinerary-item">
+                        <span class="time-badge">08:20</span> <b>中華航空 CI81</b><br>
+                        <small>TPE (T1) ➔ LHR (T3) | 飛行 15h10m</small>
+                    </div>
+                    <div class="alert-transfer" style="animation: pulse 2s infinite;">
+                        ⚠️ 轉機極短：1小時 40分<br>抵達 T3 後請立即前往 T2 航廈！
+                    </div>
+                    <div class="itinerary-item">
+                        <span class="time-badge">18:10</span> <b>波蘭航空 LO280</b><br>
+                        <small>LHR (T2) ➔ WAW (T-A) | 飛行 2h35m</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">波蘭境內移動</div>
+                    <div class="itinerary-item">
+                        <b>🚄 火車 EIP 5300</b><br><small>6/16 華沙 ➔ 克拉科夫 (08:40-11:37)</small>
+                    </div>
+                    <div class="itinerary-item">
+                        <b>✈️ Ryanair FR237</b><br><small>6/19 KRK ➔ GDN (19:10-20:20)</small>
+                    </div>
+                    <div class="itinerary-item">
+                        <b>🚄 火車 EIP 5306</b><br><small>6/22 格但斯克 ➔ 華沙 (14:55-17:31)</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">國際航線 (回程) - 6/23</div>
+                    <div class="itinerary-item">
+                        <span class="time-badge">07:15</span> <b>波蘭航空 LO223</b><br>
+                        <small>WAW (T-A) ➔ VIE (T3)</small>
+                    </div>
+                    <div class="info-box">☕ 轉機時間：2小時 50分</div>
+                    <div class="itinerary-item">
+                        <span class="time-badge">11:25</span> <b>中華航空 CI64</b><br>
+                        <small>VIE (T1A) ➔ TPE (T1)</small>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stay">
+                <h2>Accommodation</h2>
+                <div class="card">
+                    <b>華沙：4th Floor B&B</b><br><small>📅 6/13 - 6/16</small><br>📍 Smolna 16, Warszawa
+                </div>
+                <div class="card">
+                    <b>克拉科夫：斯派凱公園古典酒店</b><br><small>📅 6/16 - 6/19</small><br>📍 plac Szczepański 2, Kraków
+                </div>
+                <div class="card">
+                    <b>格但斯克：Hotel Wolne Miasto</b><br><small>📅 6/19 - 6/22</small><br>📍 Świętego Ducha 2, Gdańsk
+                </div>
+                <div class="card">
+                    <b>華沙：Air Hotel (靠近機場)</b><br><small>📅 6/22 - 6/23</small><br>📍 Aleja Krakowska 42, Warszawa
+                </div>
+            </section>
+
+            <section id="itinerary">
+                <h2>Daily Itinerary</h2>
+
+                <div class="card">
+                    <div class="section-title">DAY 1 - 6/13 (六)</div>
+                    <div class="itinerary-item"><b>❶ 前往民宿 4th Floor B&B</b><br><small>📍 Smolna 16, Warszawa</small></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 2 - 6/14 (日)</div>
+                    <div class="itinerary-item"><b>❶ 瓦津基宮</b><br><small>🎟️ 60PLN | 🕒 10:00-18:00</small></div>
+                    <div class="itinerary-item"><b>❷ 聖十字教堂</b><br><small>🕒 06:00-20:00</small></div>
+                    <div class="itinerary-item"><b>❸ 華沙大學圖書館天空花園</b></div>
+                    <div class="info-box">🍴 早: Green Caffè Nero | 午: Sirenka | 晚: GOŚCINIEC</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 3 - 6/15 (一)</div>
+                    <div class="itinerary-item"><b>❶ 猶太歷史博物館</b><br><small>🎟️ 45PLN | 🕒 10:00-18:00</small></div>
+                    <div class="itinerary-item"><b>❷ 華沙甕城 & ❸ 聖若翰大教堂</b></div>
+                    <div class="itinerary-item"><b>❹ 皇家城堡 & ❺ 聖安妮教堂</b></div>
+                    <div class="info-box">🍴 午: Spice & You | 晚: Giovanni Rubino</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 4 - 6/16 (二)</div>
+                    <div class="itinerary-item"><span class="time-badge">08:40</span> <b>🚄 移師克拉科夫 (EIP 5300)</b></div>
+                    <div class="itinerary-item"><b>❷ 老城地下博物館</b><br><small>🎁 週二免費 | 🕒 10:00-15:00</small></div>
+                    <div class="itinerary-item"><b>❸ 紡織會館 & ❹ 聖母聖殿</b></div>
+                    <div class="info-box">🍴 午: Żarówka Cafe | 晚: Tandoori Flame</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 5 - 6/17 (三)</div>
+                    <div class="itinerary-item"><b>❶ 維利奇卡鹽礦</b><br><small>🎟️ 159PLN | 參加 10:00 導覽</small>
+                        <div class="alert-transfer" style="background:rgba(0,123,255,0.1); color:#0056b3; border-color:#007bff;">❄️ 地底低溫，記得帶外套！</div>
+                    </div>
+                    <div class="itinerary-item"><b>❷ 瓦維爾城堡 & ❸ 聖伯多祿聖保祿堂</b></div>
+                    <div class="info-box">🍴 晚: KuKu Taiwanese (台灣味 🇹🇼)</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 6 - 6/18 (四)</div>
+                    <div class="itinerary-item"><b>❶ 奧斯威辛集中營</b><br><small>🎟️ 150PLN | 參加 10:30 導覽</small></div>
+                    <div class="info-box">🍴 晚: Taj Kraków (泰式)</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 7 - 6/19 (五)</div>
+                    <div class="itinerary-item"><b>❶ Szeroka 猶太區 ❷ 舊會堂 ❸ 聖體聖殿 ❹ 新廣場</b></div>
+                    <div class="itinerary-item"><span class="time-badge">19:10</span> <b>✈️ 飛往格但斯克 (FR237)</b></div>
+                    <div class="info-box">🍴 早午: Charlotte | 晚: 機場</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 8 - 6/20 (六)</div>
+                    <div class="itinerary-item"><b>❶ Wojtek 熊雕像 ❷ 歪歪屋 (Sopot)</b></div>
+                    <div class="itinerary-item"><b>❸ 金門 ❹ 聖母教堂 ❺ 琥珀街 ❻ 河岸</b></div>
+                    <div class="info-box">🍴 午: Bar Przystań | 晚: Kubicki</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 9 - 6/21 (日)</div>
+                    <div class="itinerary-item"><b>❶ 馬爾堡城堡</b><br><small>🎟️ 80PLN | 🕒 09:00-20:00</small></div>
+                    <div class="itinerary-item"><b>❷ Forum Gdańsk 購物中心</b></div>
+                    <div class="info-box">🍴 午: I Pazzi | 晚: Pueblo</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 10 - 6/22 (一)</div>
+                    <div class="itinerary-item"><b>❶ 琥珀博物館 (🎁週一免費) ❷ 琥珀祭壇教堂</b></div>
+                    <div class="itinerary-item"><span class="time-badge">14:55</span> <b>🚄 回華沙 (EIP 5306)</b></div>
+                    <div class="info-box">🍴 午: Swojski Smak | 晚: Okęcie Park</div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">DAY 11-12 - 6/23~24</div>
+                    <div class="itinerary-item"><b>❶ 前往機場 ➔ 維也納轉機 ➔ 🏠 回到溫暖的家</b></div>
+                </div>
+            </section>
+
+            <section id="notes">
+                <h2>Important Notes</h2>
+                <div class="card" style="background: var(--text-dark); color: #fff;">
+                    <div class="section-title" style="color: var(--accent-gold);">🔋 電池規定</div>
+                    行動電源限帶 2 個 (100Wh以下)，必須隨身攜帶，禁止托運。
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active-nav" onclick="switchTab('transport', this)">
+            <div class="nav-icon"></div><span>Transport</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('stay', this)">
+            <div class="nav-icon"></div><span>Stay</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('itinerary', this)">
+            <div class="nav-icon"></div><span>Itinerary</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('notes', this)">
+            <div class="nav-icon"></div><span>Notes</span>
+        </div>
+    </nav>
+
+    <script>
+        function switchTab(sectionId, el) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active-nav'));
+            el.classList.add('active-nav');
+            document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+            if (navigator.vibrate) navigator.vibrate(10);
+        }
+    </script>
+</body>
+</html>
